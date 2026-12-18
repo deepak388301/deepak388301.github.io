@@ -1,106 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deepak – Aspiring VAPT Analyst</title>
-<meta name="claude:search" content="Personal portfolio of Deepak, an electronics and communication engineering student building a career in vulnerability assessment and penetration testing. Features WebSentinel, a reverse-proxy web application firewall, CTF results, writeups, skills and contact links. Dark, minimal security-portfolio design.">
-<style>
-:root{--bg:#101a26;--panel:#16232f;--line:#26384a;--text:#e6edf3;--muted:#9fb0c0;--accent:#5fd4c8;--bad:#ff8a7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f5f8fa;--panel:#fff;--line:#d5dee6;--text:#14202b;--muted:#4b5d6d;--accent:#0b7d73;--bad:#b3392b}}
-:root[data-theme="dark"]{--bg:#101a26;--panel:#16232f;--line:#26384a;--text:#e6edf3;--muted:#9fb0c0;--accent:#5fd4c8;--bad:#ff8a7a}
-html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:dark light}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-main,header,footer{max-width:960px;margin:0 auto;padding:0 22px}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;margin:0}
-h1{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.02em}
-h2{font-size:1.7rem;margin-bottom:18px}
-h3{font-size:1.2rem;margin-bottom:6px}
-p{margin:0 0 14px;max-width:68ch}
-nav{display:flex;gap:20px;flex-wrap:wrap;padding:22px 0;color:var(--muted);font-size:.95rem}
-nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--text)}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding:34px 0 64px}
-.lead{color:var(--muted);font-size:1.12rem;margin:18px 0 22px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:10px 18px;border:1px solid var(--accent);border-radius:6px;text-decoration:none;font-weight:600}
-.btn.fill{background:var(--accent);color:var(--bg)}
-.log{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
-.log .m{color:var(--muted)}.log .b{color:var(--bad);font-weight:700}.log .a{color:var(--accent)}
-section{padding:46px 0;border-top:1px solid var(--line)}
-.proj{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.chips li{border:1px solid var(--line);border-radius:5px;padding:3px 10px;font-size:.88rem;color:var(--muted)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.stat{font-family:Georgia,serif;font-size:1.9rem;color:var(--accent);line-height:1.1}
-dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0;color:var(--muted)}
-.note{color:var(--muted);font-size:.92rem}
-footer{padding:34px 22px 50px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
-@media (max-width:760px){.hero{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deepak — Aspiring VAPT Analyst</title>
+  <meta name="description" content="Deepak is an Electronics and Communication Engineering student learning web application security and VAPT by building WebSentinel, practising vulnerability assessment reports, and documenting progress.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deepak — Aspiring VAPT Analyst">
+  <meta property="og:description" content="Learning security by building, testing and writing it up. WebSentinel, CTF results, and honest progress toward a 2027 VAPT role.">
+  <meta property="og:url" content="https://deepak388301.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%23101a26'/%3E%3Ctext%20x='5'%20y='21'%20font-family='monospace'%20font-size='13'%20fill='%235fd4c8'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #101a26;
+      --panel: #16232f;
+      --border: #26384a;
+      --text: #e6edf3;
+      --muted: #9fb0c0;
+      --accent: #5fd4c8;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f5f8fa;
+        --panel: #ffffff;
+        --border: #d7e0e8;
+        --text: #182430;
+        --muted: #51616f;
+        --accent: #0b7d73;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cursor { animation: none; }
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 1rem;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+    p, li { max-width: 68ch; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--panel);
+      color: var(--accent);
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+    }
+    .skip-link:focus { left: 0.5rem; top: 0.5rem; z-index: 10; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+    }
+    nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.4rem;
+      align-items: center;
+    }
+    nav .brand {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      color: var(--muted);
+      margin-right: auto;
+      font-size: 0.9rem;
+    }
+    nav a {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: var(--muted);
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: start;
+      padding: 4rem 0 3rem;
+    }
+    .whoami {
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+    .cursor {
+      display: inline-block;
+      width: 0.55em;
+      height: 1em;
+      background: var(--accent);
+      vertical-align: text-bottom;
+      margin-left: 2px;
+      animation: blink 1.2s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .hero p.intro { color: var(--muted); margin-bottom: 1.6rem; }
+    .buttons { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .buttons a {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      background: var(--panel);
+    }
+    .buttons a.primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .buttons a:not(.primary):hover { border-color: var(--accent); }
+
+    .log-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      font-size: 0.8rem;
+      overflow-x: auto;
+    }
+    .log-panel .panel-label {
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+    .log-panel pre {
+      white-space: pre;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .log-panel .k { color: var(--muted); }
+    .log-panel .blocked { color: var(--accent); font-weight: 700; }
+
+    /* Banner */
+    .banner { margin: 0 0 2.5rem; }
+    .banner img {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    /* Sections */
+    section { padding: 2.8rem 0; border-top: 1px solid var(--border); }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      font-size: 1.45rem;
+      margin-bottom: 1.1rem;
+    }
+    h2::before { content: "> "; color: var(--accent); }
+    section p + p { margin-top: 0.8rem; }
+    .muted { color: var(--muted); }
+
+    /* Project */
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0; }
+    .chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.2rem 0.75rem;
+      background: var(--panel);
+    }
+    .repo-link { display: inline-block; margin-top: 0.4rem; }
+
+    /* Progress */
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0; }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+    }
+    .stat .num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.7rem;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .stat .label { color: var(--muted); font-size: 0.88rem; margin-top: 0.3rem; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.2rem; }
+    .skill-group {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+    }
+    .skill-group h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+    .skill-group ul { list-style: none; }
+    .skill-group li {
+      font-size: 0.92rem;
+      color: var(--muted);
+      padding-left: 1rem;
+      position: relative;
+    }
+    .skill-group li::before { content: "·"; position: absolute; left: 0; color: var(--accent); }
+
+    /* Contact + footer */
+    .contact-list { list-style: none; margin-top: 0.6rem; }
+    .contact-list li { padding: 0.25rem 0; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.6rem 0 2.2rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; padding: 2.6rem 0 2.2rem; }
+      .stats, .skills-grid { grid-template-columns: 1fr; }
+      section { padding: 2.2rem 0; }
+    }
+    @media (max-width: 400px) {
+      .wrap { padding: 0 1rem; }
+      nav { gap: 0.4rem 0.9rem; }
+    }
+  </style>
 </head>
 <body>
-<header>
-<nav aria-label="Sections"><strong style="color:var(--text)">Deepak</strong><a href="#project">Project</a><a href="#proof">Results</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<div class="hero">
-<div>
-<h1>Learning security by building, testing and writing it up.</h1>
-<p class="lead">Electronics and communication engineering student moving into vulnerability assessment and penetration testing. I write findings the way a client needs them: evidence, impact, fix.</p>
-<div class="btns"><a class="btn fill" href="#project">See my project</a><a class="btn" href="#contact">Get in touch</a></div>
-</div>
-<div class="log" role="img" aria-label="Sample WebSentinel log entry showing a blocked SQL injection request">
-<span class="m">GET /products?id=</span><span class="b">1' OR '1'='1</span><br>
-<span class="m">source</span>  203.0.113.24<br>
-<span class="m">detector</span>  sql_injection<br>
-<span class="m">risk</span>  <span class="b">92 / 100</span><br>
-<span class="m">action</span>  <span class="a">blocked, IP rate-limited</span><br>
-<span class="m">mapped to</span>  OWASP A03 Injection
-<div class="m" style="margin-top:8px;font-size:12px">Illustrative entry in the style of WebSentinel's logs.</div>
-</div>
-</div>
-</header>
-<main>
-<section id="project">
-<h2>Learning project: WebSentinel</h2>
-<div class="proj">
-<h3>A small web application firewall I built to learn how defenses work</h3>
-<p>WebSentinel sits in front of a web application, inspects each incoming request, scores how dangerous it looks, and blocks it when the score crosses a threshold. It is a student learning project built with two teammates, Abhisek M and Karthikeyan M A. It is not production software. I built it to understand how defenses are engineered, not only how they fail.</p>
-<p><strong>What it does:</strong> runs nine detectors in parallel, including SQL injection, cross-site scripting, SSRF, XXE, command injection and NoSQL injection. Detections map to OWASP and MITRE categories. It adds IP blocking, rate limiting, a login-protected dashboard and email alerts, and ships in Docker.</p>
-<ul class="chips"><li>Python</li><li>Flask</li><li>PostgreSQL</li><li>Docker</li><li>OWASP</li><li>MITRE ATT&amp;CK</li></ul>
-<p style="margin:16px 0 0"><a href="https://github.com/deepak388301/WebSentinel">View the repository on GitHub</a></p>
-</div>
-</section>
-<section id="proof">
-<h2>Progress so far</h2>
-<div class="cols">
-<div><div class="stat">12th of 180</div><p>Hack4Shell CTF ORIGIN 2026: 18 challenges solved, 3325 points.</p></div>
-<div><div class="stat">Top 7%</div><p>Global ranking on TryHackMe, including the SOC Level 1 simulation.</p></div>
-<div><h3>Writeups</h3><p>Evidence-first writeups with an attack-chain summary and what I learned. <a href="https://github.com/deepak388301">Read them on GitHub</a>.</p></div>
-</div>
-<p class="note" style="margin-top:18px">I also practice writing vulnerability assessment reports: findings with severity, evidence and a fix. That training work is confidential, so I don't publish it, but I'm happy to explain my method.</p>
-</section>
-<section id="skills">
-<h2>Skills</h2>
-<dl>
-<dt>Web application testing</dt><dd>Reconnaissance, OWASP Top 10, manual verification of findings</dd>
-<dt>Reporting</dt><dd>Findings with severity, evidence, remediation and OWASP mapping</dd>
-<dt>Defensive basics</dt><dd>Request inspection, detection logic, alerting, containerized deployment (from my learning project)</dd>
-<dt>Tooling and languages</dt><dd>Kali Linux, Python, Linux command line, Docker</dd>
-<dt>Currently learning</dt><dd>API security, digital forensics, CEH preparation</dd>
-</dl>
-</section>
-<section id="about">
-<h2>About</h2>
-<p>I'm a student at Karpagam Institute of Technology studying electronics and communication engineering (graduating January 2028, CGPA 7.8). I'm aiming for a VAPT analyst role at a startup in 2027. I'm early in my journey. I learn by building something real and testing it, and I like explaining what I find.</p>
-</section>
-<section id="contact">
-<h2>Contact</h2>
-<p>Open to internships and junior VAPT or SOC roles.</p>
-<p><a href="mailto:ddd388301@gmail.com">ddd388301@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/deepak388301">GitHub</a></p>
-</section>
-</main>
-<footer>© 2026 Deepak</footer>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <nav aria-label="Main navigation">
+      <span class="brand" aria-hidden="true">deepak@local:~$</span>
+      <a href="#project">Project</a>
+      <a href="#progress">Progress</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <div class="hero">
+      <div>
+        <p class="whoami mono">$ whoami<span class="cursor" aria-hidden="true"></span><span class="sr-only"></span></p>
+        <h1>Learning security by building, testing and writing it up.</h1>
+        <p class="intro">I’m Deepak, an Electronics and Communication Engineering student at Karpagam Institute of Technology, graduating in January 2028. I’m working toward an entry-level VAPT analyst role in 2027, and I’m open to internships and junior VAPT or SOC roles.</p>
+        <div class="buttons">
+          <a class="primary" href="#project">View the project</a>
+          <a href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="log-panel mono" aria-label="Illustrative WebSentinel log entry">
+        <p class="panel-label">Illustrative entry</p>
+<pre><code><span class="k">GET</span> /products?id=1’ UNION SELECT null--
+<span class="k">rule</span>       sql-injection
+<span class="k">risk_score</span> 92 / 100
+<span class="k">severity</span>   high
+<span class="k">action</span>     <span class="blocked">blocked (403)</span>
+<span class="k">src_ip</span>     203.0.113.42
+<span class="k">owasp</span>      A03:2021 · Injection
+<span class="k">mitre</span>      T1190</code></pre>
+      </aside>
+    </div>
+
+    <figure class="banner">
+      <img src="images/hero.webp" alt="Banner for Deepak’s security portfolio, showing a terminal-style workspace" width="1200" height="280" onerror="this.closest('figure').remove()">
+    </figure>
+
+    <section id="project" aria-labelledby="project-heading">
+      <h2 id="project-heading">Project</h2>
+      <h3 style="font-family: Georgia, serif; font-size: 1.15rem; margin-bottom: 0.5rem;">WebSentinel</h3>
+      <p>A small reverse-proxy web application firewall, built to learn how defenses work. It inspects incoming requests, scores their risk, and blocks high-risk requests before they reach the backend.</p>
+      <p class="muted">This is a learning project, not production software. I built it with two teammates, Abhisek M and Karthikeyan M A.</p>
+      <p>Its detectors cover SQL injection, cross-site scripting, SSRF, XXE, command injection, and NoSQL injection, alongside risk scoring, IP blocking, rate limiting, a login-protected dashboard, email alerts, and OWASP/MITRE mapping.</p>
+      <div class="chips" aria-label="Technology stack">
+        <span class="chip">Python</span>
+        <span class="chip">Flask</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">Docker</span>
+      </div>
+      <a class="repo-link" href="https://github.com/deepak388301/WebSentinel">View the repository on GitHub →</a>
+    </section>
+
+    <section id="progress" aria-labelledby="progress-heading">
+      <h2 id="progress-heading">Progress</h2>
+      <div class="stats">
+        <div class="stat">
+          <p class="num">12th / 180</p>
+          <p class="label">Hack4Shell CTF ORIGIN 2026 — 18 challenges solved, 3325 points</p>
+        </div>
+        <div class="stat">
+          <p class="num">Top 7%</p>
+          <p class="label">TryHackMe global ranking</p>
+        </div>
+      </div>
+      <p>I practise writing vulnerability assessment reports — ranking findings by severity, attaching evidence, and writing remediation guidance. That work is confidential, so I don’t publish it here, but I’m happy to walk through my method in a conversation.</p>
+      <p><a href="https://github.com/deepak388301">See my writeups on GitHub →</a></p>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Web application testing</h3>
+          <ul>
+            <li>Web vulnerability assessment</li>
+            <li>OWASP Top 10 mapping</li>
+            <li>Web reconnaissance (DNS, WHOIS)</li>
+            <li>Networking fundamentals</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Reporting</h3>
+          <ul>
+            <li>Severity-ranked vulnerability reports</li>
+            <li>Remediation guidance</li>
+            <li>Technical documentation</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Defensive basics</h3>
+          <ul>
+            <li>CSRF protection</li>
+            <li>Rate limiting</li>
+            <li>Attack-pattern detection</li>
+            <li>Reverse-proxy WAF design</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools &amp; languages</h3>
+          <ul>
+            <li>Kali Linux</li>
+            <li>Python</li>
+            <li>Linux command line</li>
+            <li>Docker</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Currently learning</h3>
+          <ul>
+            <li>API security</li>
+            <li>Digital forensics</li>
+            <li>CEH preparation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p>I’m an Electronics and Communication Engineering student at Karpagam Institute of Technology, graduating in January 2028 with a CGPA of 7.8. I’m learning security the slow, honest way: by building things like WebSentinel, testing them, and writing up what I find.</p>
+      <p>My goal is an entry-level VAPT analyst role at a startup in 2027. Until then, I’m open to internships and junior VAPT or SOC work.</p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p class="muted">The fastest way to reach me is email.</p>
+      <ul class="contact-list">
+        <li>Email: <a href="mailto:ddd388301@gmail.com">ddd388301@gmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/deepak-e-3a3485330">linkedin.com/in/deepak-e-3a3485330</a></li>
+        <li>GitHub: <a href="https://github.com/deepak388301">github.com/deepak388301</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Deepak · Aspiring VAPT Analyst</p>
+    </div>
+  </footer>
+
 </body>
 </html>
